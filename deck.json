@@ -1,0 +1,55 @@
+{
+  "title": "ADJUTANT",
+  "subtitle": "COMMAND CONSOLE // TOUCH DECK",
+  "port": 8777,
+  "ask": {
+    "command": ""
+  },
+  "pages": [
+    {
+      "id": "alpha",
+      "name": "ALPHA",
+      "subtitle": "MEDIA",
+      "color": "#ff3b3b",
+      "buttons": [
+        { "id": "prev", "label": "Prev track", "icon": "prev", "hint": "MEDIA PREV", "action": { "type": "key", "keys": "VK_MEDIA_PREV_TRACK" } },
+        { "id": "play", "label": "Play / Pause", "icon": "play", "hint": "MEDIA PLAY", "action": { "type": "key", "keys": "VK_MEDIA_PLAY_PAUSE" } },
+        { "id": "next", "label": "Next track", "icon": "next", "hint": "MEDIA NEXT", "action": { "type": "key", "keys": "VK_MEDIA_NEXT_TRACK" } },
+        { "id": "voldown", "label": "Volume down", "icon": "volDown", "hint": "VOL -", "action": { "type": "key", "keys": "VK_VOLUME_DOWN" } },
+        { "id": "mute", "label": "Mute", "icon": "mute", "hint": "VOL MUTE", "action": { "type": "key", "keys": "VK_VOLUME_MUTE" } },
+        { "id": "volup", "label": "Volume up", "icon": "volUp", "hint": "VOL +", "action": { "type": "key", "keys": "VK_VOLUME_UP" } },
+        { "id": "stop", "label": "Stop", "icon": "stop", "hint": "MEDIA STOP", "action": { "type": "key", "keys": "VK_MEDIA_STOP" } }
+      ]
+    },
+    {
+      "id": "beta",
+      "name": "BETA",
+      "subtitle": "SYSTEM",
+      "color": "#3f8cff",
+      "buttons": [
+        { "id": "lock", "label": "Lock PC", "icon": "lock", "hint": "WIN + L", "action": { "type": "lock" } },
+        { "id": "notepad", "label": "Notepad", "icon": "notepad", "hint": "notepad.exe", "action": { "type": "open", "target": "notepad.exe" } },
+        { "id": "calc", "label": "Calculator", "icon": "calc", "hint": "calc.exe", "action": { "type": "open", "target": "calc.exe" } },
+        { "id": "taskmgr", "label": "Task manager", "icon": "task", "hint": "CTRL+SHIFT+ESC", "action": { "type": "key", "keys": "CTRL+SHIFT+ESC" } },
+        { "id": "browser", "label": "Browser", "icon": "browser", "hint": "DEFAULT BROWSER", "action": { "type": "open", "target": "https://www.google.com" } },
+        { "id": "snipping", "label": "Screenshot", "icon": "snip", "hint": "WIN+SHIFT+S", "action": { "type": "key", "keys": "WIN+SHIFT+S" } },
+        { "id": "terminal", "label": "Terminal", "icon": "terminal", "hint": "POWERSHELL", "action": { "type": "open", "target": "powershell.exe" } }
+      ]
+    },
+    {
+      "id": "omega",
+      "name": "OMEGA",
+      "subtitle": "FREEBUFF",
+      "color": "#33ff86",
+      "buttons": [
+        { "id": "ask", "label": "Ask Freebuff", "icon": "ask", "hint": "CHANGE REQUEST", "action": { "type": "ask" } },
+        { "id": "requests", "label": "Requests", "icon": "list", "hint": "INBOX LOG", "state": "asks", "action": { "type": "requests" } },
+        { "id": "deckfile", "label": "Open deck.json", "icon": "sliders", "hint": "EDIT BUTTONS", "action": { "type": "open", "target": "deck.json" } },
+        { "id": "project", "label": "Project folder", "icon": "folder", "hint": "ADJUTANT-DECK", "action": { "type": "open", "target": "." } },
+        { "id": "readme", "label": "Read me", "icon": "doc", "hint": "README.md", "action": { "type": "open", "target": "README.md" } },
+        { "id": "reload", "label": "Reload deck", "icon": "reload", "hint": "APPLY EDITS", "action": { "type": "reload" } },
+        { "id": "clock", "label": "Local time", "icon": "clock", "hint": "LIVE", "state": "time", "action": { "type": "none" } }
+      ]
+    }
+  ]
+}

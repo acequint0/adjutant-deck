@@ -1,0 +1,8 @@
+node_modules/
+dist/
+inbox/
+.env
+.env.*
+!.env.example
+.freebuff/
+.cloud-attachments/

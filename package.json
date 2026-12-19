@@ -1,0 +1,19 @@
+{
+  "name": "adjutant-deck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun src/index.ts",
+    "dev": "bun src/index.ts --host 127.0.0.1",
+    "build": "bun build src/index.ts --target=bun --outdir=dist",
+    "build:companion": "bun scripts/build-companion.ts",
+    "companion": "bun scripts/build-companion.ts && bun scripts/run-companion.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "typescript": "^5.9.0"
+  }
+}
