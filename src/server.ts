@@ -41,6 +41,7 @@ const STATIC_FILES: Record<string, { file: string; type: string }> = {
   "/index.html": { file: "index.html", type: "text/html; charset=utf-8" },
   "/app.js": { file: "app.js", type: "text/javascript; charset=utf-8" },
   "/style.css": { file: "style.css", type: "text/css; charset=utf-8" },
+  "/logo.png": { file: "logo.png", type: "image/png" },
 };
 
 const ASK_HEADER = `# ADJUTANT DECK — Freebuff ask inbox
@@ -48,7 +49,7 @@ const ASK_HEADER = `# ADJUTANT DECK — Freebuff ask inbox
 Freebuff: read the newest request at the bottom of this file first.
 Project map:
 - \`deck.json\` — pages, colors, buttons and actions (edit this to change the deck)
-- \`public/\` — the web UI (index.html, style.css, app.js)
+- \`public/\` — the web UI (index.html, style.css, app.js, logo.png)
 - \`src/\` — the Bun helper server, deck validation and Windows actions
 - \`companion/\` — the Windows helper window (C# WinForms + WebView2)
 - \`inbox/\` — this file and asks.jsonl

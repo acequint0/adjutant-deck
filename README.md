@@ -183,14 +183,14 @@ install.cmd            double-click wrapper for install.ps1
 install.sh             Linux installer (run from the web or from the folder)
 M-adjutant.cmd         one command launcher for Windows
 deck.json              pages, colors, buttons, ask settings
-public/                web UI (index.html, style.css, app.js)
+public/                web UI (index.html, style.css, app.js, logo.png)
 src/config.ts          deck schema and validation
 src/actions.ts         Windows key, open, lock and run actions
 src/server.ts          Bun web server, WebSocket state, ask inbox
 src/index.ts           command line start
 companion/Program.cs   Windows helper window (WinForms + WebView2)
 companion/vendor/      WebView2 DLLs needed to build the helper
-scripts/               companion build and launch scripts
+scripts/               companion build and launch scripts, logo maker
 tests/                 focused checks for CLI, keys, and server
 inbox/                 generated ask requests (asks.jsonl, ASKS.md)
 ```
