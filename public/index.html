@@ -65,6 +65,24 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <div class="overlay" id="trimOverlay" hidden>
+      <div class="modal confirm" role="dialog" aria-modal="true" aria-labelledby="trimTitle">
+        <div class="modal-head">
+          <span class="modal-title" id="trimTitle">GAME MODE // CLEAN UP</span>
+          <button class="modal-close" id="trimX" type="button" aria-label="Close">&#10005;</button>
+        </div>
+        <p class="modal-note">
+          Close apps that are not needed for gaming? This closes browsers, chat, office and media apps.
+          Save your work first. Games, Steam, Explorer, the deck and the helper stay open.
+        </p>
+        <div class="modal-actions">
+          <button class="btn primary" id="trimCloseApps" type="button">CLOSE APPS</button>
+          <button class="btn" id="trimMinimize" type="button">MINIMIZE ONLY</button>
+          <button class="btn" id="trimCancel" type="button">CANCEL</button>
+        </div>
+      </div>
+    </div>
+
     <div class="overlay" id="asksOverlay" hidden>
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="asksTitle">
         <div class="modal-head">

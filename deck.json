@@ -27,6 +27,7 @@
       "subtitle": "SYSTEM",
       "color": "#3f8cff",
       "buttons": [
+        { "id": "gamemode", "label": "Game mode", "icon": "game", "hint": "CLOSE EXTRA APPS", "action": { "type": "trim" } },
         { "id": "lock", "label": "Lock PC", "icon": "lock", "hint": "WIN + L", "action": { "type": "lock" } },
         { "id": "notepad", "label": "Notepad", "icon": "notepad", "hint": "notepad.exe", "action": { "type": "open", "target": "notepad.exe" } },
         { "id": "calc", "label": "Calculator", "icon": "calc", "hint": "calc.exe", "action": { "type": "open", "target": "calc.exe" } },

@@ -1,4 +1,5 @@
 import { dlopen, FFIType } from "bun:ffi";
+import path from "node:path";
 import type { Action } from "./config";
 
 // Virtual-key codes for Windows (user32 keybd_event).
@@ -124,7 +125,29 @@ function spawnDetached(args: string[], cwd: string): void {
   child.unref();
 }
 
-export async function runAction(action: Action, root: string): Promise<string> {
+export type TrimMode = "close" | "minimize";
+
+export async function runTrim(mode: TrimMode, root: string): Promise<string> {
+  if (process.platform !== "win32") throw new Error("Game mode works only on Windows.");
+  const script = path.resolve(import.meta.dir, "..", "scripts", "trim.ps1");
+  const child = Bun.spawn(
+    ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script, "-Mode", mode],
+    { cwd: root, stdout: "pipe", stderr: "pipe", windowsHide: true },
+  );
+  const [stdout, stderr, code] = await Promise.all([
+    new Response(child.stdout).text(),
+    new Response(child.stderr).text(),
+    child.exited,
+  ]);
+  if (code !== 0) {
+    const detail = (stderr || stdout).trim().split(/\r?\n/).filter(Boolean).pop();
+    throw new Error(`Game mode failed${detail ? `: ${detail}` : "."}`);
+  }
+  const line = stdout.trim().split(/\r?\n/).filter(Boolean).pop() ?? "";
+  return `GAME MODE: ${line || (mode === "close" ? "CLOSED 0 APPS" : "MINIMIZED 0 WINDOWS")}`;
+}
+
+export async function runAction(action: Action, root: string, mode: TrimMode = "close"): Promise<string> {
   switch (action.type) {
     case "key":
       return runKeys(action.keys);
@@ -150,6 +173,8 @@ export async function runAction(action: Action, root: string): Promise<string> {
       return "COMMAND STARTED";
     case "reload":
       return "DECK RELOADED";
+    case "trim":
+      return runTrim(mode, root);
     default:
       throw new Error(`Action "${action.type}" runs in the browser UI.`);
   }

@@ -6,8 +6,9 @@ export type OpenAction = { type: "open"; target: string };
 export type LockAction = { type: "lock" };
 export type RunAction = { type: "run"; command: string };
 export type ReloadAction = { type: "reload" };
+export type TrimAction = { type: "trim" };
 export type UiAction = { type: "ask" | "requests" | "none" };
-export type Action = KeyAction | OpenAction | LockAction | RunAction | ReloadAction | UiAction;
+export type Action = KeyAction | OpenAction | LockAction | RunAction | ReloadAction | TrimAction | UiAction;
 
 export type DeckButton = {
   id: string;
@@ -34,7 +35,7 @@ export type Deck = {
   pages: DeckPage[];
 };
 
-export const ACTION_TYPES = ["key", "open", "lock", "run", "reload", "ask", "requests", "none"] as const;
+export const ACTION_TYPES = ["key", "open", "lock", "run", "reload", "trim", "ask", "requests", "none"] as const;
 
 export const PROJECT_ROOT = path.resolve(import.meta.dir, "..");
 export const DEFAULT_DECK_PATH = path.join(PROJECT_ROOT, "deck.json");
@@ -66,7 +67,7 @@ function validateAction(raw: unknown, where: string): Action {
     case "run":
       return { type, command: requireText(raw.command, `${where}.action.command`) };
     default:
-      return { type: type as "lock" | "reload" | "ask" | "requests" | "none" };
+      return { type: type as "lock" | "reload" | "trim" | "ask" | "requests" | "none" };
   }
 }
 

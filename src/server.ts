@@ -148,7 +148,11 @@ export function startServer(options: ServerOptions = {}): StartedServer {
   }
 
   async function handlePress(req: Request): Promise<Response> {
-    const body = (await req.json().catch(() => null)) as { pageId?: unknown; buttonId?: unknown } | null;
+    const body = (await req.json().catch(() => null)) as {
+      pageId?: unknown;
+      buttonId?: unknown;
+      mode?: unknown;
+    } | null;
     if (!body || typeof body.pageId !== "string" || typeof body.buttonId !== "string") {
       return json({ ok: false, error: "Missing pageId or buttonId." }, 400);
     }
@@ -168,7 +172,8 @@ export function startServer(options: ServerOptions = {}): StartedServer {
       return json({ ok: false, error: `Action "${action.type}" runs in the browser UI.` }, 400);
     }
     try {
-      const message = await runAction(action, root);
+      const mode = body.mode === "minimize" ? "minimize" : "close";
+      const message = await runAction(action, root, mode);
       broadcastState();
       return json({ ok: true, message });
     } catch (error) {

@@ -32,6 +32,7 @@
     doc: "<svg " + ICON_ATTRS + '><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg>',
     reload: "<svg " + ICON_ATTRS + '><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>',
     clock: "<svg " + ICON_ATTRS + '><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>',
+    game: "<svg " + ICON_ATTRS + '><rect x="2.5" y="7" width="19" height="10" rx="4.5"/><path d="M7 10v4M5 12h4"/><path d="M15.5 11h.01M18 13h.01" stroke-width="2.6"/></svg>',
     dot: "<svg " + ICON_ATTRS + '><circle cx="12" cy="12" r="3"/></svg>',
   };
 
@@ -91,6 +92,7 @@
     if (action.type === "lock") return "WIN + L";
     if (action.type === "run") return "SHELL";
     if (action.type === "reload") return "APPLY EDITS";
+    if (action.type === "trim") return "CLOSE EXTRA APPS";
     if (action.type === "ask") return "CHANGE REQUEST";
     if (action.type === "requests") return "INBOX LOG";
     return "";
@@ -275,18 +277,49 @@
       flashTile(button.id);
       return;
     }
+    if (type === "trim") {
+      flashTile(button.id);
+      openTrim(button);
+      return;
+    }
     await sendPress(button.id);
   }
 
-  async function sendPress(buttonId) {
+  var trimButton = null;
+
+  function openTrim(button) {
+    trimButton = button;
+    $("trimOverlay").hidden = false;
+  }
+
+  function closeTrim() {
+    $("trimOverlay").hidden = true;
+    trimButton = null;
+  }
+
+  async function confirmTrim(mode) {
+    var button = trimButton;
+    closeTrim();
+    if (!button) return;
+    toast(mode === "close" ? "CLOSING EXTRA APPS\u2026" : "MINIMIZING WINDOWS\u2026");
+    await sendPress(button.id, { mode: mode });
+  }
+
+  async function sendPress(buttonId, extra) {
     if (!app.deck) return;
     var page = app.deck.pages[app.pageIndex];
+    var payload = { pageId: page.id, buttonId: buttonId };
+    if (extra) {
+      Object.keys(extra).forEach(function (key) {
+        payload[key] = extra[key];
+      });
+    }
     flashTile(buttonId);
     try {
       var res = await fetch("/api/press", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ pageId: page.id, buttonId: buttonId }),
+        body: JSON.stringify(payload),
       });
       var data = await res.json();
       if (data.ok) toast(data.message || "OK");
@@ -437,11 +470,24 @@
       if (event.target === $("asksOverlay")) closeAsks();
     });
 
+    $("trimX").addEventListener("click", closeTrim);
+    $("trimCancel").addEventListener("click", closeTrim);
+    $("trimOverlay").addEventListener("click", function (event) {
+      if (event.target === $("trimOverlay")) closeTrim();
+    });
+    $("trimCloseApps").addEventListener("click", function () {
+      confirmTrim("close");
+    });
+    $("trimMinimize").addEventListener("click", function () {
+      confirmTrim("minimize");
+    });
+
     document.addEventListener("keydown", function (event) {
       var tag = (event.target && event.target.tagName) || "";
       var typing = tag === "INPUT" || tag === "TEXTAREA";
       if (event.key === "Escape") {
         closeAsks();
+        closeTrim();
         if (typing) event.target.blur();
         return;
       }

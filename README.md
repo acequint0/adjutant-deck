@@ -62,6 +62,7 @@ Then open a new terminal, run `adjutant`, and open `http://127.0.0.1:8777`.
 | Lock PC | Yes | No |
 | Open a program, file or URL | Yes | Yes (uses `xdg-open`) |
 | Run a shell command | Yes (uses `cmd.exe`) | Yes (uses `sh`) |
+| Game mode (close or minimize extra apps) | Yes | No |
 
 On Linux, the server, the web UI for phones and browsers, the ask inbox, and the
 open and run actions all work. The helper window and key actions are Windows only.
@@ -127,7 +128,7 @@ on the OMEGA page, or restart the server.
   between pages.
 - `icon` is one of: `prev`, `play`, `next`, `stop`, `volDown`, `volUp`, `mute`,
   `lock`, `notepad`, `calc`, `task`, `browser`, `snip`, `terminal`, `ask`, `list`,
-  `sliders`, `folder`, `doc`, `reload`, `clock`.
+  `sliders`, `folder`, `doc`, `reload`, `clock`, `game`.
 - `state` shows live text on the tile: `"time"`, `"date"`, or `"asks"` (queued asks).
 - `label` and `hint` are free text.
 
@@ -140,9 +141,21 @@ on the OMEGA page, or restart the server.
 | `lock` | — | Locks Windows |
 | `run` | `command` | Runs a shell command hidden in the background |
 | `reload` | — | Reloads `deck.json` for all open UIs and the helper |
+| `trim` | — | Game mode: asks first, then closes or minimizes apps not needed for gaming |
 | `ask` | — | Focuses the ask bar |
 | `requests` | — | Opens the request log |
 | `none` | — | Shows the tile only (for clocks) |
+
+## Game mode
+
+The **Game mode** tile on the BETA (SYSTEM) page asks before it does anything.
+It offers two choices:
+
+- **CLOSE APPS** — closes browsers, chat apps, media players and Office apps.
+- **MINIMIZE ONLY** — takes those apps off the foreground and keeps them open.
+
+It never closes games, Steam, Explorer, the deck server, or the helper window.
+On Windows it runs `scripts/trim.ps1` with PowerShell. It does nothing on Linux.
 
 ## Ask Freebuff
 
@@ -190,7 +203,7 @@ src/server.ts          Bun web server, WebSocket state, ask inbox
 src/index.ts           command line start
 companion/Program.cs   Windows helper window (WinForms + WebView2)
 companion/vendor/      WebView2 DLLs needed to build the helper
-scripts/               companion build and launch scripts, logo maker
+scripts/               companion build and launch scripts, logo maker, game mode (trim.ps1)
 tests/                 focused checks for CLI, keys, and server
 inbox/                 generated ask requests (asks.jsonl, ASKS.md)
 ```
