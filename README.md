@@ -157,6 +157,11 @@ It offers two choices:
 It never closes games, Steam, Explorer, the deck server, or the helper window.
 On Windows it runs `scripts/trim.ps1` with PowerShell. It does nothing on Linux.
 
+Chrome is kept open when it shows Amazon Luna, because Luna runs games as a
+Chrome tab. The script checks the window title, the address bar URL
+(`luna.amazon.com`) and the titles of the Chrome tabs. That Chrome window stays
+open and on screen in both modes. Other Chrome windows still close or minimize.
+
 ## Ask Freebuff
 
 Type a change in the ask bar at the bottom and press Enter (or press `/`).
